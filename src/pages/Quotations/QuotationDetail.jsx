@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import toast from '@utils/notify';
 import ContentArea from '../../components/layout/ContentArea';
 import PageHeader from '../../components/layout/PageHeader';
 import DataTable from '../../components/tables/DataTable';
@@ -24,9 +24,19 @@ export default function QuotationDetail() {
       toast.error(error.message);
     }
   }
+  async function exportPdf() {
+    const toastId = toast.loading('Creating quotation PDF...');
+    try {
+      await modules.pdf.quotation(Number(id));
+      toast.success('Quotation PDF exported', { id: toastId });
+    } catch (error) {
+      toast.error(error.message, { id: toastId });
+    }
+  }
   return (
     <ContentArea>
       <PageHeader title={quotation?.quotation_no || 'Quotation'} subtitle={quotation?.company_name} actions={<div className="flex gap-2">
+        <button onClick={exportPdf} className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">Export PDF</button>
         <button onClick={() => action(modules.quotations.approve, 'Quotation approved')} className="rounded-md bg-emerald-600 px-3 py-2 text-sm text-white">Approve</button>
         <button onClick={() => action(modules.quotations.convert, 'Converted to invoice')} className="rounded-md bg-teal-700 px-3 py-2 text-sm text-white">Convert</button>
       </div>} />

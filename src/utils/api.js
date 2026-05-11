@@ -36,11 +36,14 @@ export const modules = {
   gst: {
     list: () => call('gst:list'),
     create: payload => call('gst:create', payload),
-    update: payload => call('gst:update', payload)
+    update: payload => call('gst:update', payload),
+    delete: id => call('gst:delete', { id })
   },
   users: {
     list: () => call('users:list'),
-    create: payload => call('users:create', payload)
+    create: payload => call('users:create', payload),
+    update: payload => call('users:update', payload),
+    delete: id => call('users:delete', { id })
   },
   settings: {
     list: () => call('settings:list'),
@@ -58,6 +61,11 @@ export const modules = {
   },
   activity: {
     list: () => call('activitylog:list')
+  },
+  pdf: {
+    invoice: id => call('pdf:invoice', { id }),
+    quotation: id => call('pdf:quotation', { id }),
+    paymentReceipt: id => call('pdf:paymentReceipt', { id })
   }
 };
 

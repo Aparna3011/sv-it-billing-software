@@ -1,4 +1,5 @@
 import Dashboard from '../pages/Dashboard/Dashboard';
+import AdminPanel from '../pages/Admin/AdminPanel';
 import CompanyInfo from '../pages/Company/CompanyInfo';
 import CustomerList from '../pages/Customers/CustomerList';
 import CustomerLedger from '../pages/Customers/CustomerLedger';
@@ -31,6 +32,7 @@ import ActivityLog from '../pages/ActivityLog/ActivityLog';
 
 export default [
   { path: '/', element: Dashboard },
+  { path: 'admin', element: AdminPanel },
   { path: 'company', element: CompanyInfo },
   { path: 'customers', element: CustomerList },
   { path: 'customers/:id/ledger', element: CustomerLedger },

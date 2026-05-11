@@ -167,6 +167,7 @@ CREATE TABLE IF NOT EXISTS expenses (
   vendor TEXT NOT NULL,
   category TEXT NOT NULL,
   amount REAL NOT NULL,
+  gst_rate REAL NOT NULL DEFAULT 0,
   gst_amount REAL NOT NULL DEFAULT 0,
   notes TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -179,6 +180,7 @@ CREATE TABLE IF NOT EXISTS purchases (
   bill_no TEXT,
   service_name TEXT NOT NULL,
   amount REAL NOT NULL,
+  gst_rate REAL NOT NULL DEFAULT 0,
   gst_amount REAL NOT NULL DEFAULT 0,
   notes TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP

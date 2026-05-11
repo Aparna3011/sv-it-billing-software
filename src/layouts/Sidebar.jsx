@@ -1,9 +1,10 @@
 import { NavLink } from 'react-router-dom';
-import { Activity, BarChart3, Building2, CreditCard, FileText, Home, IndianRupee, RefreshCcw, Settings, Users, WalletCards } from 'lucide-react';
+import { Activity, BarChart3, Building2, CreditCard, FileText, Home, IndianRupee, LayoutDashboard, RefreshCcw, Settings, Users, WalletCards } from 'lucide-react';
 
 const groups = [
   ['Workspace', [
     ['/', 'Dashboard', Home],
+    ['/admin', 'Admin Panel', LayoutDashboard],
     ['/company', 'Company', Building2],
     ['/customers', 'Customers', Users],
     ['/services', 'Services', WalletCards],

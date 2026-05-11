@@ -1,9 +1,9 @@
 const { getDb } = require('../db/database');
 
 function ok(handler) {
-  return (_event, payload) => {
+  return async (_event, payload) => {
     try {
-      return { data: handler(payload || {}) };
+      return { data: await handler(payload || {}) };
     } catch (error) {
       return { error: error.message };
     }
