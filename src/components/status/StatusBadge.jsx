@@ -11,7 +11,11 @@ const STATUS_CONFIG = {
   converted: { label: 'Converted', color: 'bg-blue-100 text-blue-700' },
   expired: { label: 'Expired', color: 'bg-gray-100 text-gray-500' },
   active: { label: 'Active', color: 'bg-emerald-100 text-emerald-700' },
-  paused: { label: 'Paused', color: 'bg-amber-100 text-amber-700' }
+  paused: { label: 'Paused', color: 'bg-amber-100 text-amber-700' },
+  not_started: { label: 'Not Started', color: 'bg-slate-100 text-slate-600' },
+  in_progress: { label: 'In Progress', color: 'bg-blue-100 text-blue-700' },
+  on_hold: { label: 'On Hold', color: 'bg-amber-100 text-amber-700' },
+  completed: { label: 'Completed', color: 'bg-emerald-100 text-emerald-700' }
 };
 
 export default function StatusBadge({ status }) {

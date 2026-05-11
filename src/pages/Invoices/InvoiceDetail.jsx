@@ -24,10 +24,21 @@ export default function InvoiceDetail() {
       toast.error(error.message, { id: toastId });
     }
   }
+  function shareEmail() {
+    const subject = encodeURIComponent(`Invoice ${invoice?.invoice_no}`);
+    const body = encodeURIComponent(`Dear ${invoice?.company_name || 'Client'},\n\nPlease find the invoice details attached/exported from SV IT Hub Billing.\n\nRegards`);
+    window.location.href = `mailto:${invoice?.email || ''}?subject=${subject}&body=${body}`;
+  }
+  function shareWhatsApp() {
+    const text = encodeURIComponent(`Invoice ${invoice?.invoice_no} for ${invoice?.company_name}: ${money(invoice?.grand_total)}. Balance due: ${money(invoice?.balance_due)}.`);
+    window.open(`https://wa.me/?text=${text}`, '_blank');
+  }
   return (
     <ContentArea>
       <PageHeader title={invoice?.invoice_no || 'Invoice'} subtitle={invoice?.company_name} actions={<div className="flex gap-2">
         <button onClick={exportPdf} className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">Export PDF</button>
+        <button onClick={shareEmail} className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">Email</button>
+        <button onClick={shareWhatsApp} className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">WhatsApp</button>
         <button onClick={() => setPaymentOpen(true)} className="rounded-md bg-teal-700 px-3 py-2 text-sm text-white">Record payment</button>
       </div>} />
       <div className="mb-4 grid grid-cols-5 gap-4 rounded-lg border bg-white p-4 text-sm">

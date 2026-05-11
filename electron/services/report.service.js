@@ -27,4 +27,14 @@ function revenueReport() {
   `).all();
 }
 
-module.exports = { gstReport, outstandingReport, revenueReport };
+function serviceIncomeReport() {
+  return getDb().prepare(`
+    SELECT ii.name service_name, COUNT(*) lines, SUM(ii.line_total) income, SUM(ii.cgst + ii.sgst + ii.igst) gst
+    FROM invoice_items ii
+    JOIN invoices i ON i.id = ii.invoice_id
+    WHERE i.is_deleted = 0 AND i.status != 'cancelled'
+    GROUP BY ii.name ORDER BY income DESC
+  `).all();
+}
+
+module.exports = { gstReport, outstandingReport, revenueReport, serviceIncomeReport };

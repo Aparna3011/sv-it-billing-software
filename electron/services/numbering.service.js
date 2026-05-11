@@ -19,5 +19,6 @@ module.exports = {
   fiscalYearToken,
   nextInvoiceNo: date => nextNumber('INV', 'invoices', 'invoice_no', date),
   nextQuotationNo: date => nextNumber('QUO', 'quotations', 'quotation_no', date),
-  nextPaymentNo: date => nextNumber('PAY', 'payments', 'payment_no', date)
+  nextPaymentNo: date => nextNumber('PAY', 'payments', 'payment_no', date),
+  nextProjectNo: date => nextNumber('PRJ', 'projects', 'project_no', date)
 };

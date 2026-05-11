@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Activity, BarChart3, Building2, CreditCard, FileText, Home, IndianRupee, LayoutDashboard, RefreshCcw, Settings, Users, WalletCards } from 'lucide-react';
+import { Activity, BarChart3, BriefcaseBusiness, Building2, CreditCard, FileText, Home, IndianRupee, LayoutDashboard, RefreshCcw, Settings, Users, WalletCards } from 'lucide-react';
 
 const groups = [
   ['Workspace', [
@@ -13,6 +13,7 @@ const groups = [
   ['Billing', [
     ['/quotations', 'Quotations', FileText],
     ['/invoices', 'Invoices', FileText],
+    ['/projects', 'Projects', BriefcaseBusiness],
     ['/payments', 'Payments', CreditCard],
     ['/recurring', 'Recurring', RefreshCcw]
   ]],

@@ -14,6 +14,7 @@ import InvoiceDetail from '../pages/Invoices/InvoiceDetail';
 import PaymentList from '../pages/Payments/PaymentList';
 import PaymentForm from '../pages/Payments/PaymentForm';
 import RecurringList from '../pages/Recurring/RecurringList';
+import ProjectList from '../pages/Projects/ProjectList';
 import ExpenseList from '../pages/Expenses/ExpenseList';
 import PurchaseList from '../pages/Purchases/PurchaseList';
 import Reports from '../pages/Reports/Reports';
@@ -23,6 +24,7 @@ import OutstandingReport from '../pages/Reports/OutstandingReport';
 import CustomerLedgerReport from '../pages/Reports/CustomerLedgerReport';
 import PaymentReport from '../pages/Reports/PaymentReport';
 import ExpenseReport from '../pages/Reports/ExpenseReport';
+import ServiceIncomeReport from '../pages/Reports/ServiceIncomeReport';
 import UserList from '../pages/Users/UserList';
 import Settings from '../pages/Settings/Settings';
 import BackupRestore from '../pages/Settings/BackupRestore';
@@ -46,6 +48,7 @@ export default [
   { path: 'invoices/:id', element: InvoiceDetail },
   { path: 'payments', element: PaymentList },
   { path: 'payments/new', element: PaymentForm },
+  { path: 'projects', element: ProjectList },
   { path: 'recurring', element: RecurringList },
   { path: 'expenses', element: ExpenseList },
   { path: 'purchases', element: PurchaseList },
@@ -56,6 +59,7 @@ export default [
   { path: 'reports/customer-ledger', element: CustomerLedgerReport },
   { path: 'reports/payments', element: PaymentReport },
   { path: 'reports/expenses', element: ExpenseReport },
+  { path: 'reports/service-income', element: ServiceIncomeReport },
   { path: 'users', element: UserList },
   { path: 'settings', element: Settings },
   { path: 'settings/backup', element: BackupRestore },

@@ -7,6 +7,7 @@ const registerQuotations = require('./quotations.ipc');
 const registerInvoices = require('./invoices.ipc');
 const registerPayments = require('./payments.ipc');
 const registerRecurring = require('./recurring.ipc');
+const registerProjects = require('./projects.ipc');
 const registerExpenses = require('./expenses.ipc');
 const registerPurchases = require('./purchases.ipc');
 const registerReports = require('./reports.ipc');
@@ -28,6 +29,7 @@ function registerIpcHandlers(ipcMain, getWindow, shell) {
   [
     registerAuth, registerCompany, registerCustomers, registerServices, registerGst,
     registerQuotations, registerInvoices, registerPayments, registerRecurring,
+    registerProjects,
     registerExpenses, registerPurchases, registerReports, registerDashboard,
     registerSettings, registerUsers, registerBackup, registerPdf, registerActivityLog
   ].forEach(register => register(ipcMain, getWindow, shell));

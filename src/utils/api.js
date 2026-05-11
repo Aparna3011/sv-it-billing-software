@@ -31,6 +31,7 @@ export const modules = {
     ...crud('recurring'),
     generateDue: () => call('recurring:generateDue')
   },
+  projects: crud('projects'),
   expenses: crud('expenses'),
   purchases: crud('purchases'),
   gst: {
@@ -57,7 +58,8 @@ export const modules = {
   reports: {
     gst: () => call('reports:gst'),
     outstanding: () => call('reports:outstanding'),
-    revenue: () => call('reports:revenue')
+    revenue: () => call('reports:revenue'),
+    serviceIncome: () => call('reports:serviceIncome')
   },
   activity: {
     list: () => call('activitylog:list')

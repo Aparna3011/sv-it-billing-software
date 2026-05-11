@@ -128,9 +128,13 @@ export default function GenericResourcePage({ title, subtitle, api, fields, colu
       <TableFilters value={query} onChange={setQuery} />
       <DataTable data={filtered} columns={tableColumns} />
       <Modal open={open} title={`${editingRow ? 'Edit' : 'New'} ${title}`} onClose={() => setOpen(false)}>
-        <form className="grid gap-4" onSubmit={handleSubmit(save)}>
-          {fields.map(field => renderField(field, register, errors, options))}
-          <button className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white">Save</button>
+        <form className="flex flex-col gap-4 max-h-[calc(90vh-8rem)]" onSubmit={handleSubmit(save)}>
+          <div className="flex-1 overflow-y-auto pr-2">
+            <div className="space-y-4">
+              {fields.map(field => renderField(field, register, errors, options))}
+            </div>
+          </div>
+          <button className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white flex-shrink-0">Save</button>
         </form>
       </Modal>
       <Modal open={Boolean(viewRow)} title={`${title} Details`} onClose={() => setViewRow(null)}>

@@ -7,6 +7,7 @@ const reports = [
   ['/reports/revenue', 'Revenue Report', 'Monthly revenue and GST summary'],
   ['/reports/outstanding', 'Outstanding Report', 'Open dues and ageing inputs'],
   ['/reports/customer-ledger', 'Customer Ledger Report', 'Customer-wise invoices and receipts'],
+  ['/reports/service-income', 'Service-wise Income', 'Revenue grouped by service type'],
   ['/reports/payments', 'Payment Report', 'Receipt history'],
   ['/reports/expenses', 'Expense Report', 'Operating expenses']
 ];
