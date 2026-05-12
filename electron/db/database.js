@@ -1,8 +1,8 @@
 const fs = require('fs');
-const path = require('path');
 const Database = require('better-sqlite3');
 const bcrypt = require('bcrypt');
 const { getDbPath, ensureAppDirs } = require('../utils/appPaths');
+const initialSchema = require('./migrations/001_initial');
 
 let db;
 
@@ -18,28 +18,9 @@ function initDatabase() {
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
   db.pragma('synchronous = NORMAL');
-  const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
-  db.exec(schema);
+  db.exec(initialSchema);
   ensureColumn(db, 'expenses', 'gst_rate', 'REAL NOT NULL DEFAULT 0');
   ensureColumn(db, 'purchases', 'gst_rate', 'REAL NOT NULL DEFAULT 0');
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS projects (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      project_no TEXT NOT NULL UNIQUE,
-      customer_id INTEGER NOT NULL REFERENCES customers(id),
-      quotation_id INTEGER REFERENCES quotations(id),
-      invoice_id INTEGER REFERENCES invoices(id),
-      title TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'not_started' CHECK(status IN ('not_started','in_progress','on_hold','completed','cancelled')),
-      start_date TEXT,
-      deadline TEXT,
-      assigned_to TEXT,
-      completion_percent INTEGER NOT NULL DEFAULT 0,
-      notes TEXT,
-      is_deleted INTEGER NOT NULL DEFAULT 0,
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-    );
-  `);
   if (firstRun) seedDefaultData(db);
   return db;
 }

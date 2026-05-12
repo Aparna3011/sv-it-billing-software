@@ -2,9 +2,9 @@ import { useMemo } from 'react';
 import LineItemRow from './LineItemRow';
 import AmountSummary from './AmountSummary';
 
-const blank = { name: '', description: '', hsn_sac: '998314', qty: 1, unit: 'Service', rate: 0, gst_rate: 18 };
+const blank = { name: '', description: '', sac_code: '998314', qty: 1, billing_type: 'Service', rate: 0, gst_rate: 18 };
 
-export default function LineItemTable({ items, onChange, services = [], discount = 0 }) {
+export default function LineItemTable({ items, onChange, services = [], discount = 0, gst = [] }) {
   const rows = items?.length ? items : [blank];
   const totals = useMemo(() => {
     const subtotal = rows.reduce((sum, item) => sum + Number(item.qty || 0) * Number(item.rate || 0), 0);
@@ -20,7 +20,7 @@ export default function LineItemTable({ items, onChange, services = [], discount
             <tr><th className="p-2">Service</th><th className="p-2">SAC</th><th className="p-2">Qty</th><th className="p-2">Rate</th><th className="p-2">GST %</th><th className="p-2 text-right">Total</th><th /></tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {rows.map((item, index) => <LineItemRow key={index} item={item} services={services} onChange={value => update(index, value)} onRemove={() => rows.length > 1 && onChange(rows.filter((_, rowIndex) => rowIndex !== index))} />)}
+            {rows.map((item, index) => <LineItemRow key={index} item={item} services={services} gst={gst} onChange={value => update(index, value)} onRemove={() => rows.length > 1 && onChange(rows.filter((_, rowIndex) => rowIndex !== index))} />)}
           </tbody>
         </table>
       </div>

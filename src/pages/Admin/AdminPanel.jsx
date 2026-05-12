@@ -63,7 +63,7 @@ export default function AdminPanel() {
         query === '' ||
         service.name?.toLowerCase().includes(query) ||
         service.category?.toLowerCase().includes(query) ||
-        service.hsn_sac?.toString().toLowerCase().includes(query);
+        service.sac_code?.toString().toLowerCase().includes(query);
 
       const matchesCategory = categoryFilter === '' || service.category === categoryFilter;
       const matchesGst = gstFilter === '' || `${service.gst_rate}%` === gstFilter;
@@ -241,7 +241,7 @@ export default function AdminPanel() {
                 <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide">Service</th>
                 <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide">Category</th>
                 <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide">SAC</th>
-                <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide">Unit</th>
+                <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide">Billing Type</th>
                 <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide">Rate</th>
                 <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide">GST %</th>
                 <th className="px-5 py-4 text-xs font-semibold uppercase tracking-wide">Actions</th>
@@ -252,8 +252,8 @@ export default function AdminPanel() {
                 <tr key={service.id} className="hover:bg-slate-50">
                   <td className="px-5 py-4">{service.name}</td>
                   <td className="px-5 py-4">{service.category || 'General'}</td>
-                  <td className="px-5 py-4">{service.hsn_sac || '-'}</td>
-                  <td className="px-5 py-4">{service.unit || '-'}</td>
+                  <td className="px-5 py-4">{service.sac_code || '-'}</td>
+                  <td className="px-5 py-4">{service.billing_type || '-'}</td>
                   <td className="px-5 py-4">₹{service.rate}</td>
                   <td className="px-5 py-4">{service.gst_rate}%</td>
                   <td className="px-5 py-4">

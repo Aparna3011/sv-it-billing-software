@@ -19,9 +19,9 @@ function createQuotation(payload) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(quotationNo, payload.customer_id, quotationDate, payload.valid_until || null, payload.status || 'draft', totals.subtotal, payload.discount || 0, totals.taxTotal, totals.grandTotal, payload.notes || '');
     totals.items.forEach(item => db.prepare(`
-      INSERT INTO quotation_items (quotation_id, service_id, name, description, hsn_sac, qty, unit, rate, gst_rate, line_total)
+      INSERT INTO quotation_items (quotation_id, service_id, name, description, sac_code, qty, billing_type, rate, gst_rate, line_total)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(info.lastInsertRowid, item.service_id || null, item.name, item.description || '', item.hsn_sac || '998314', item.qty || 1, item.unit || 'Service', item.rate || 0, item.gst_rate || 18, item.line_total));
+    `).run(info.lastInsertRowid, item.service_id || null, item.name, item.description || '', item.sac_code || '998314', item.qty || 1, item.billing_type || 'Service', item.rate || 0, item.gst_rate || 18, item.line_total));
     activity.log('quotation:created', { entityType: 'quotation', entityId: info.lastInsertRowid, message: quotationNo });
     return getQuotation(info.lastInsertRowid);
   })();

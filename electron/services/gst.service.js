@@ -15,7 +15,8 @@ function round(value) {
 
 function totalsForItems(items, company, customer, discount = 0) {
   const subtotal = round(items.reduce((sum, item) => sum + Number(item.qty || 1) * Number(item.rate || 0), 0));
-  const taxable = Math.max(0, subtotal - Number(discount || 0));
+  const discountAmount = round (subtotal * Number(discount || 0) / 100 ); 
+  const taxable = Math.max(0, subtotal - discountAmount); 
   const enriched = items.map(item => {
     const base = round(Number(item.qty || 1) * Number(item.rate || 0));
     const tax = calculateGst({

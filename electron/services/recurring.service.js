@@ -12,7 +12,7 @@ function advance(date, cycle) {
 function generateDueInvoices() {
   const db = getDb();
   const rows = db.prepare(`
-    SELECT r.*, s.description, s.hsn_sac, s.unit FROM recurring r
+    SELECT r.*, s.description, s.sac_code, s.billing_type FROM recurring r
     LEFT JOIN services s ON s.id = r.service_id
     WHERE r.status = 'active' AND r.is_deleted = 0 AND r.next_invoice_date <= date('now')
   `).all();
@@ -21,7 +21,7 @@ function generateDueInvoices() {
       customer_id: row.customer_id,
       is_recurring: true,
       recurring_id: row.id,
-      items: [{ service_id: row.service_id, name: row.title, description: row.description, hsn_sac: row.hsn_sac, unit: row.unit, qty: 1, rate: row.amount, gst_rate: row.gst_rate }]
+      items: [{ service_id: row.service_id, name: row.title, description: row.description, sac_code: row.sac_code, billing_type: row.billing_type, qty: 1, rate: row.amount, gst_rate: row.gst_rate }]
     });
     const nextDate = formatISO(advance(row.next_invoice_date, row.billing_cycle), { representation: 'date' });
     db.prepare('UPDATE recurring SET next_invoice_date = ? WHERE id = ?').run(nextDate, row.id);

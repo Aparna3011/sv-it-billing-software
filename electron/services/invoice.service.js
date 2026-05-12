@@ -25,9 +25,9 @@ function createInvoice(payload) {
       payload.is_recurring ? 1 : 0, payload.recurring_id || null, payload.notes || ''
     );
     totals.items.forEach(item => db.prepare(`
-      INSERT INTO invoice_items (invoice_id, service_id, name, description, hsn_sac, qty, unit, rate, gst_rate, cgst, sgst, igst, line_total)
+      INSERT INTO invoice_items (invoice_id, service_id, name, description, sac_code, qty, billing_type, rate, gst_rate, cgst, sgst, igst, line_total)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(info.lastInsertRowid, item.service_id || null, item.name, item.description || '', item.hsn_sac || '998314', item.qty || 1, item.unit || 'Service', item.rate || 0, item.gst_rate || 18, item.cgst, item.sgst, item.igst, item.line_total));
+    `).run(info.lastInsertRowid, item.service_id || null, item.name, item.description || '', item.sac_code || '998314', item.qty || 1, item.unibilling_typet || 'Service', item.rate || 0, item.gst_rate || 18, item.cgst, item.sgst, item.igst, item.line_total));
     activity.log('invoice:created', { entityType: 'invoice', entityId: info.lastInsertRowid, message: invoiceNo });
     return getInvoice(info.lastInsertRowid);
   })();

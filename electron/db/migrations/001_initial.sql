@@ -1,1 +1,0 @@
--- The initial migration is represented by ../schema.sql and first-run seeds in database.js.

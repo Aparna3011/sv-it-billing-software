@@ -1,3 +1,4 @@
+const initialSchema = `
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -53,8 +54,8 @@ CREATE TABLE IF NOT EXISTS services (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
   description TEXT,
-  hsn_sac TEXT NOT NULL DEFAULT '998314',
-  unit TEXT NOT NULL DEFAULT 'Service',
+  sac_code TEXT NOT NULL DEFAULT '998314',
+  billing_type TEXT NOT NULL DEFAULT 'Fixed Price',
   rate REAL NOT NULL DEFAULT 0,
   gst_rate REAL NOT NULL DEFAULT 18,
   category TEXT NOT NULL DEFAULT 'Software Service',
@@ -85,9 +86,9 @@ CREATE TABLE IF NOT EXISTS quotation_items (
   service_id INTEGER REFERENCES services(id),
   name TEXT NOT NULL,
   description TEXT,
-  hsn_sac TEXT,
+  sac_code TEXT,
   qty REAL NOT NULL DEFAULT 1,
-  unit TEXT NOT NULL DEFAULT 'Service',
+  billing_type TEXT NOT NULL DEFAULT 'Fixed Price',
   rate REAL NOT NULL DEFAULT 0,
   gst_rate REAL NOT NULL DEFAULT 18,
   line_total REAL NOT NULL DEFAULT 0
@@ -119,13 +120,15 @@ CREATE TABLE IF NOT EXISTS invoices (
 
 CREATE TABLE IF NOT EXISTS invoice_items (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  invoice_id INTEGER NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
-  service_id INTEGER REFERENCES services(id),
+  invoice_id INTEGER NOT NULL
+  REFERENCES invoices(id) ON DELETE CASCADE,
+  service_id INTEGER
+  REFERENCES services(id),
   name TEXT NOT NULL,
   description TEXT,
-  hsn_sac TEXT,
+  sac_code TEXT,
   qty REAL NOT NULL DEFAULT 1,
-  unit TEXT NOT NULL DEFAULT 'Service',
+  billing_type TEXT NOT NULL DEFAULT 'Fixed Price',
   rate REAL NOT NULL DEFAULT 0,
   gst_rate REAL NOT NULL DEFAULT 18,
   cgst REAL NOT NULL DEFAULT 0,
@@ -133,6 +136,7 @@ CREATE TABLE IF NOT EXISTS invoice_items (
   igst REAL NOT NULL DEFAULT 0,
   line_total REAL NOT NULL DEFAULT 0
 );
+
 
 CREATE TABLE IF NOT EXISTS payments (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -217,3 +221,6 @@ CREATE TABLE IF NOT EXISTS activity_logs (
   message TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+`;
+
+module.exports = initialSchema;

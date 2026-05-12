@@ -17,7 +17,7 @@ const tabs = [
   'Products',
   'Suppliers',
   'Categories',
-  'Units',
+  'Billing Types',
   'GST Rates',
   'Salesmen',
   'Customers',
@@ -82,7 +82,7 @@ export default function AdminPanel() {
     },
     {
       title: 'GST Rates',
-      count: data?.activeGstRates || 0,
+      count: data?.activeGst || 0,
       description: 'Tax slabs and GST configurations.',
       icon: IndianRupee,
       to: '/gst-rates'

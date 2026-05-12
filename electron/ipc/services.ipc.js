@@ -1,6 +1,6 @@
 const { getDb } = require('../db/database');
 const { ok, insert, update } = require('./helpers');
-const allowed = ['name', 'description', 'hsn_sac', 'unit', 'rate', 'gst_rate', 'category'];
+const allowed = ['name', 'description', 'sac_code', 'billing_type', 'rate', 'gst_rate', 'category'];
 
 module.exports = ipcMain => {
   ipcMain.handle('services:list', ok(() => getDb().prepare('SELECT * FROM services WHERE is_deleted = 0 ORDER BY name').all()));

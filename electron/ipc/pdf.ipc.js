@@ -105,7 +105,7 @@ function documentHtml(title, doc) {
       <div><h3>Document</h3><p>Date: ${date(doc.document_date)}</p><p>Due/Valid: ${date(doc.due_date || doc.valid_until)}</p><p>State: ${escapeHtml(doc.state || '')}</p></div>
     </section>
     <table><thead><tr><th>#</th><th>Software Service</th><th>SAC</th><th>Qty</th><th>Rate</th><th>GST</th><th class="right">Amount</th></tr></thead><tbody>
-      ${doc.items.map((item, index) => `<tr><td>${index + 1}</td><td><strong>${escapeHtml(item.name)}</strong><br><span>${escapeHtml(item.description || '')}</span></td><td>${escapeHtml(item.hsn_sac || '')}</td><td>${number(item.qty)}</td><td>${money(item.rate)}</td><td>${number(item.gst_rate)}%</td><td class="right">${money(item.line_total)}</td></tr>`).join('')}
+      ${doc.items.map((item, index) => `<tr><td>${index + 1}</td><td><strong>${escapeHtml(item.name)}</strong><br><span>${escapeHtml(item.description || '')}</span></td><td>${escapeHtml(item.sac_code || '')}</td><td>${number(item.qty)}</td><td>${money(item.rate)}</td><td>${number(item.gst_rate)}%</td><td class="right">${money(item.line_total)}</td></tr>`).join('')}
     </tbody></table>
     <section class="summary">
       <div><h3>Amount in words</h3><p>${escapeHtml(amountToWords(doc.grand_total))}</p><h3>Bank Details</h3><p>${escapeHtml(doc.bank_name || '')}</p><p>A/C: ${escapeHtml(doc.bank_account || '')}</p><p>IFSC: ${escapeHtml(doc.ifsc || '')}</p><p>UPI: ${escapeHtml(doc.upi_id || '')}</p></div>

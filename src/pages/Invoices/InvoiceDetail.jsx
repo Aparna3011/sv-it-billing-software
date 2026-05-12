@@ -50,7 +50,7 @@ export default function InvoiceDetail() {
       </div>
       <DataTable data={invoice?.items || []} columns={[
         { accessorKey: 'name', header: 'Service' },
-        { accessorKey: 'hsn_sac', header: 'SAC' },
+        { accessorKey: 'sac_code', header: 'SAC' },
         { accessorKey: 'qty', header: 'Qty' },
         { accessorKey: 'rate', header: 'Rate', cell: info => money(info.getValue()) },
         { accessorKey: 'line_total', header: 'Amount', cell: info => money(info.getValue()) }
