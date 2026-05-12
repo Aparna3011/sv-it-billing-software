@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import toast from '@utils/notify';
 import ContentArea from '../../components/layout/ContentArea';
 import PageHeader from '../../components/layout/PageHeader';
 import CustomerSelect from '../../components/forms/CustomerSelect';

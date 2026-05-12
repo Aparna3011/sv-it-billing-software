@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
+import toast from '@utils/notify';
 import ContentArea from '../../components/layout/ContentArea';
 import PageHeader from '../../components/layout/PageHeader';
 import FormInput from '../../components/forms/FormInput';

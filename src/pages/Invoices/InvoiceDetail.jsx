@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import toast from '@utils/notify';
 import ContentArea from '../../components/layout/ContentArea';
 import PageHeader from '../../components/layout/PageHeader';
 import DataTable from '../../components/tables/DataTable';
@@ -15,9 +15,21 @@ export default function InvoiceDetail() {
   const [paymentOpen, setPaymentOpen] = useState(false);
   const load = () => modules.invoices.get(Number(id)).then(setInvoice).catch(error => toast.error(error.message));
   useEffect(() => { load(); }, [id]);
+  async function exportPdf() {
+    const toastId = toast.loading('Creating invoice PDF...');
+    try {
+      await modules.pdf.invoice(Number(id));
+      toast.success('Invoice PDF exported', { id: toastId });
+    } catch (error) {
+      toast.error(error.message, { id: toastId });
+    }
+  }
   return (
     <ContentArea>
-      <PageHeader title={invoice?.invoice_no || 'Invoice'} subtitle={invoice?.company_name} actions={<button onClick={() => setPaymentOpen(true)} className="rounded-md bg-teal-700 px-3 py-2 text-sm text-white">Record payment</button>} />
+      <PageHeader title={invoice?.invoice_no || 'Invoice'} subtitle={invoice?.company_name} actions={<div className="flex gap-2">
+        <button onClick={exportPdf} className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700">Export PDF</button>
+        <button onClick={() => setPaymentOpen(true)} className="rounded-md bg-teal-700 px-3 py-2 text-sm text-white">Record payment</button>
+      </div>} />
       <div className="mb-4 grid grid-cols-5 gap-4 rounded-lg border bg-white p-4 text-sm">
         <div>Status<br /><StatusBadge status={invoice?.status} /></div>
         <div>Date<br /><strong>{date(invoice?.invoice_date)}</strong></div>

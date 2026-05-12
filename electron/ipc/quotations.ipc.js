@@ -10,6 +10,13 @@ module.exports = ipcMain => {
   `).all()));
   ipcMain.handle('quotations:get', ok(({ id }) => quotations.getQuotation(id)));
   ipcMain.handle('quotations:create', ok(payload => quotations.createQuotation(payload)));
+  ipcMain.handle('quotations:update', ok(({ id, quotation_date, valid_until, status, notes }) => {
+    getDb().prepare(`
+      UPDATE quotations SET quotation_date = COALESCE(?, quotation_date), valid_until = ?, status = COALESCE(?, status), notes = COALESCE(?, notes)
+      WHERE id = ? AND status != 'converted'
+    `).run(quotation_date || null, valid_until || null, status || null, notes || null, id);
+    return quotations.getQuotation(id);
+  }));
   ipcMain.handle('quotations:approve', ok(({ id }) => {
     getDb().prepare("UPDATE quotations SET status = 'approved' WHERE id = ? AND status != 'converted'").run(id);
     activity.log('quotation:approved', { entityType: 'quotation', entityId: id });

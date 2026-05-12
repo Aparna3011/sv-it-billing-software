@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import toast from 'react-hot-toast';
+import toast from '@utils/notify';
 import { modules } from '../utils/api';
 
 export const useAuthStore = create(set => ({
