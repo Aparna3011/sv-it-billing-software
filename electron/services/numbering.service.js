@@ -20,5 +20,6 @@ module.exports = {
   nextInvoiceNo: date => nextNumber('INV', 'invoices', 'invoice_no', date),
   nextQuotationNo: date => nextNumber('QUO', 'quotations', 'quotation_no', date),
   nextPaymentNo: date => nextNumber('PAY', 'payments', 'payment_no', date),
-  nextProjectNo: date => nextNumber('PRJ', 'projects', 'project_no', date)
+  nextProjectNo: date => nextNumber('PRJ', 'projects', 'project_no', date),
+  nextBillNo: date => nextNumber('BILL', 'purchases', 'bill_no', date)
 };
